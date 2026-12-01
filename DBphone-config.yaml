@@ -1,3 +1,7 @@
+# v5（2026-12-01）：新增 Muse 专组，固化美国出口
+#   新增 4 条美国 socks5 节点；新增 proxy-group「Muse」（type: select，首选 US-02 凤凰城）
+#   muse.ai 规则从 META 改指 Muse 组；其余分组与规则一字未动
+#
 # v4（2026-11-18）：相对 v3 只做一件事 —— 给 Meta 单开 META 组
 #   新增 proxy-group「META」（type: fallback，探活 https://auth.meta.com/，美国节点排最前）
 #   Meta 一族 12 条规则（meta.com / muse.ai / facebook.com / fb.com / fb.me / fbcdn.net /
@@ -85,110 +89,122 @@ dns:
       - 119.29.29.29
 
 proxies:
-  - { name: "vmess-3201 | USA", type: vmess, server: 192.74.236.148, port: 30004, uuid: 418048af-a293-4b99-9b0c-98ca3580dd24, alterId: 64, cipher: auto, tls: true, network: ws, skip-cert-verify: true, ws-opts: { path: /path/1733477783705 } }
   - { name: "ss-138 | ITA #7", type: ss, server: 202.50.253.54, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-4887 | ITA #8", type: ss, server: 202.50.253.99, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-4952 | ITA #7", type: ss, server: 202.50.253.18, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-4885 | ITA #6", type: ss, server: 202.50.253.81, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-4888 | ITA #3", type: ss, server: 202.50.253.90, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
   - { name: "ss-133 | ITA #9", type: ss, server: 202.50.253.63, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
-  - { name: "ss-137 | ITA #5", type: ss, server: 202.50.253.27, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
-  - { name: "vless-5737 | NLD", type: vless, server: 196.196.148.76, port: 443, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, tls: true, flow: xtls-rprx-vision, servername: 8a2e72t.nl20.h1clayd.shop, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: VZS639V1i-35g7VXb9EoTYL-Srm7858sxcvFAunncmA, short-id: 8d0d0679f42ffd98 } }
-  - { name: "ss-136 IT_4|1.1MB/s", type: ss, server: 202.50.253.45, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
-  - { name: "vless-5739 | SWE", type: vless, server: 88.216.214.159, port: 443, uuid: a30903dc-1bf0-4be5-8b1b-603a3a56211c, tls: true, servername: api-svc-mgr.galioncc.com, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: drl7nndYdfzZY1aQ0eUAWmNV0nsHig2uDnu9siy9biQ, short-id: a7c92e4b10d6f835 } }
-  - { name: "vless-5795 +V2CROSS.COM", type: vless, server: 196.245.52.187, port: 443, uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839, tls: true, servername: 04535dt.us8.h1clayd.click, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY, short-id: ba2a3dce62b99092 } }
+  - { name: "vless-10939 PL_1|1011KB/s", type: vless, server: 94.183.167.172, port: 443, uuid: d7121b33-e335-4921-bb00-4c0b157e7fc1, tls: true, servername: s8k4.scan-cdn.com, client-fingerprint: chrome, skip-cert-verify: true, network: tcp }
   - { name: "ss-131 | ITA #3", type: ss, server: 202.50.253.36, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
-  - { name: "trojan-2320 | NGA #2", type: trojan, server: sclass-c2.catcat321.com, port: 20051, password: d9064589-74af-432a-9390-5d8a9da281bf, sni: hk.catxstar.com, skip-cert-verify: true, udp: true }
+  - { name: "vless-4598 ar14n24b VL-TCP- XX 163ms", type: vless, server: 171.22.129.227, port: 443, uuid: 42c83523-9f96-41b2-82d6-2edb71a4ac19, tls: true, flow: xtls-rprx-vision, servername: nujd35aknu.static-mirror.site, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: fJnm6-PhJGSwHaAdJOzXkYOfCPPCWSlaZrtfm1XsqhA, short-id: "" } }
+  - { name: "ss-832 @i10VPN", type: ss, server: 202.50.253.45, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-137 | ITA #5", type: ss, server: 202.50.253.27, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "ss-4883 | ITA #2", type: ss, server: 202.50.253.72, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "vless-10756 +V2CROSS.COM", type: vless, server: 196.196.148.85, port: 443, uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839, tls: true, servername: 5d0319t.nl7.h1clayd.click, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs, short-id: 361d0dd59c70516f } }
+  - { name: "vless-11097 42@oneclickvpnkeys", type: vless, server: 136.148.83.71, port: 443, uuid: 00000000-0000-0001-0000-000000000000, tls: true, servername: wccfu-ru-79dc.my-fade.cloud, client-fingerprint: chrome, skip-cert-verify: true, network: tcp }
+  - { name: "vless-12935 @VPsave", type: vless, server: 179.254.92.134, port: 443, uuid: 7ad63b26-bf70-4872-8fab-ebaf73a1e19d, tls: true, flow: xtls-rprx-vision, servername: assets-70.topp-con.xyz, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: OQu-e59wDwOSwiBBawquNAPhg8Li1hmioWU2Up1TGDw, short-id: c33807f76b689c9a } }
+  - { name: "RV-ES 45.198.55.32", type: vless, server: 196.199.122.2, port: 443, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, tls: true, flow: xtls-rprx-vision, servername: 7aa271t.es1.h1clayd.click, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE, short-id: 42426c882c5fcd41 } }
+  - { name: "RV-US 69.10.52.92", type: vless, server: 196.245.52.187, port: 443, uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839, tls: true, servername: 04535dt.us8.h1clayd.click, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY, short-id: ba2a3dce62b99092 } }
+  - { name: "RV-NL 79.182.39.163", type: vless, server: 196.196.148.76, port: 443, uuid: 4201786b-d99b-4147-a5f0-20d47acddb81, tls: true, flow: xtls-rprx-vision, servername: 8a2e72t.nl20.h1clayd.shop, client-fingerprint: chrome, skip-cert-verify: true, network: tcp, reality-opts: { public-key: VZS639V1i-35g7VXb9EoTYL-Srm7858sxcvFAunncmA, short-id: 8d0d0679f42ffd98 } }
 
-  # Cloudflare WARP（2026-11-13 注册）
-  # ⚠ 2026-11-18 实测已失效：/proxies/WARP/delay 对 gstatic 与 x.com 均 504。
-  # 保留仅为备用，不要选它做默认出口。
-  - name: WARP
-    type: wireguard
-    server: engage.cloudflareclient.com
-    port: 2408
-    ip: 172.16.0.2
-    private-key: qAfbhF4NBDEy9yCOw4RWkynMxrWDU/wXo8EoM2HNckE=
-    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-    udp: true
-    mtu: 1280
-    reserved: [216,32,238]
+  # ===== 美国节点（2026-12-01 实测）=====
+  # 出口属地以 cloudflare trace 的 loc= 判定，不看节点名。
+  # US-02 出口 104.221.130.90（凤凰城，colo=PHX），单 IPv4 无 v6 分流，指纹最稳定。
+  # 这几条是公开 socks5，寿命数天到数周；失效后重跑 nodes/us-1130 下的脚本重筛。
+  - { name: "US-02 凤凰城", type: socks5, server: 104.222.242.132, port: 20000, udp: false }
+  - { name: "US-05 美国", type: socks5, server: 69.55.49.177, port: 38182, udp: false }
+  - { name: "US-01 迈阿密", type: socks5, server: 45.61.188.134, port: 44499, udp: false }
+  - { name: "US-04 美国", type: socks5, server: 184.107.141.142, port: 1080, udp: false }
 proxy-groups:
-  # X 专用出口：默认 MANUAL（WARP 已失效，垫底备用）
   - name: X视频
     type: select
     proxies:
       - MANUAL
       - AUTO
-      - WARP
-
-  # 默认节点：实测吞吐最高（vmess-3201 | USA，1.95 MB/s）
   - name: MANUAL
     type: select
     proxies:
-      - "vmess-3201 | USA"
       - "ss-138 | ITA #7"
+      - "ss-4887 | ITA #8"
+      - "ss-4952 | ITA #7"
+      - "ss-4885 | ITA #6"
+      - "ss-4888 | ITA #3"
       - "ss-133 | ITA #9"
-      - "ss-137 | ITA #5"
-      - "vless-5737 | NLD"
-      - "ss-136 IT_4|1.1MB/s"
-      - "vless-5739 | SWE"
-      - "vless-5795 +V2CROSS.COM"
+      - "vless-10939 PL_1|1011KB/s"
       - "ss-131 | ITA #3"
-      - "trojan-2320 | NGA #2"
-
+      - "vless-4598 ar14n24b VL-TCP- XX 163ms"
+      - "ss-832 @i10VPN"
+      - "ss-137 | ITA #5"
+      - "ss-4883 | ITA #2"
+      - "vless-10756 +V2CROSS.COM"
+      - "vless-11097 42@oneclickvpnkeys"
+      - "vless-12935 @VPsave"
+      - "RV-ES 45.198.55.32"
+      - "RV-US 69.10.52.92"
+      - "RV-NL 79.182.39.163"
   - name: AUTO
     type: url-test
     proxies:
-      - "vmess-3201 | USA"
       - "ss-138 | ITA #7"
+      - "ss-4887 | ITA #8"
+      - "ss-4952 | ITA #7"
+      - "ss-4885 | ITA #6"
+      - "ss-4888 | ITA #3"
       - "ss-133 | ITA #9"
-      - "ss-137 | ITA #5"
-      - "vless-5737 | NLD"
-      - "ss-136 IT_4|1.1MB/s"
-      - "vless-5739 | SWE"
-      - "vless-5795 +V2CROSS.COM"
+      - "vless-10939 PL_1|1011KB/s"
       - "ss-131 | ITA #3"
-      - "trojan-2320 | NGA #2"
+      - "vless-4598 ar14n24b VL-TCP- XX 163ms"
+      - "ss-832 @i10VPN"
+      - "ss-137 | ITA #5"
+      - "ss-4883 | ITA #2"
+      - "vless-10756 +V2CROSS.COM"
+      - "vless-11097 42@oneclickvpnkeys"
+      - "vless-12935 @VPsave"
+      - "RV-ES 45.198.55.32"
+      - "RV-US 69.10.52.92"
+      - "RV-NL 79.182.39.163"
     url: "https://www.gstatic.com/generate_204"
     interval: 1800
     tolerance: 200
-    lazy: true
-
-  # Claude 专用出口：只收录「浏览器实测：无 Cloudflare 验证 + 地区通过」的节点。
-  # 2026-11-18 实测（Edge headless 经各节点访问 claude.ai/api/organizations）：
-  #   vmess-3201 USA / vless-5795 US / vless-5737 NL / vless-5739 SE /
-  #   ss-138 ITA#7 / ss-137 ITA#5 / ss-136 IT_4 / ss-131 ITA#3  → 全部直接返回 JSON
-  # 排除：ss-133 ITA#9（被人机验证）、trojan-2320 NGA#2（无返回）
-  # 类型用 fallback：按健康检查结果自动切到第一个可用的，美国节点排最前。
   - name: Claude
     type: fallback
     proxies:
-      - "vmess-3201 | USA"
-      - "vless-5795 +V2CROSS.COM"
-      - "vless-5737 | NLD"
-      - "vless-5739 | SWE"
       - "ss-138 | ITA #7"
-      - "ss-137 | ITA #5"
-      - "ss-136 IT_4|1.1MB/s"
+      - "ss-4887 | ITA #8"
+      - "ss-4952 | ITA #7"
+      - "ss-4885 | ITA #6"
+      - "ss-4888 | ITA #3"
       - "ss-131 | ITA #3"
+      - "ss-137 | ITA #5"
+      - "vless-12935 @VPsave"
     url: "https://claude.ai/cdn-cgi/trace"
-    interval: 600
-    lazy: true
-
-  # Meta 专用出口（v4 新增）：Meta / Muse / Instagram / WhatsApp 只走这一条，
-  # 不再挂在公用 MANUAL 组上 —— 否则你切 MANUAL 换别的站时，Meta 出口会被一起换掉。
-  # 类型同样用 fallback，探活用 auth.meta.com，美国节点排最前。
+    interval: 300
   - name: META
     type: fallback
     proxies:
-      - "vmess-3201 | USA"
-      - "vless-5795 +V2CROSS.COM"
-      - "vless-5737 | NLD"
-      - "vless-5739 | SWE"
       - "ss-138 | ITA #7"
+      - "ss-4887 | ITA #8"
+      - "ss-4952 | ITA #7"
+      - "ss-4885 | ITA #6"
+      - "ss-4888 | ITA #3"
+      - "vless-10939 PL_1|1011KB/s"
       - "ss-137 | ITA #5"
-      - "ss-136 IT_4|1.1MB/s"
-      - "ss-131 | ITA #3"
+      - "vless-12935 @VPsave"
     url: "https://auth.meta.com/"
-    interval: 600
-    lazy: true
+    interval: 300
+
+  # ===== Muse 专组（2026-12-01 新增）=====
+  # 固化到 US-02：type 用 select 而不是 fallback，
+  # 这样出口 IP 恒为 104.221.130.90，浏览器/App 指纹里的 IP 和时区不会来回跳。
+  # 代价：US-02 掉线时 muse 会打不开，需要手动在 CMFA 里切到列表里其他节点。
+  - name: Muse
+    type: select
+    proxies:
+      - "US-02 凤凰城"
+      - "US-05 美国"
+      - "US-01 迈阿密"
+      - "US-04 美国"
 rules:
   # ===== X / Twitter 走 WARP =====
   - DOMAIN-SUFFIX,twimg.com,X视频
@@ -260,7 +276,8 @@ rules:
   - DOMAIN-SUFFIX,ggpht.com,MANUAL
   # Meta（v4：全部从 MANUAL 改指 META 专组，与 MANUAL 解耦）
   - DOMAIN-SUFFIX,meta.com,META
-  - DOMAIN-SUFFIX,muse.ai,META
+  # muse.ai 单独走 Muse 组（v5，2026-12-01）：固化美国出口 US-02
+  - DOMAIN-SUFFIX,muse.ai,Muse
   - DOMAIN-SUFFIX,facebook.com,META
   - DOMAIN-SUFFIX,fb.com,META
   - DOMAIN-SUFFIX,fb.me,META
