@@ -136,26 +136,32 @@ proxies:
   - { name: "GG-3 意大利 Google快", type: ss, server: 202.50.253.18, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
   - { name: "GG-4 意大利", type: ss, server: 202.50.253.36, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
 proxy-groups:
-  # ===== Google / Gemini 专组（2026-12-02 新增）=====
-  # url-test 自动挑延迟最低的意大利节点。
-  # 为什么单独开组：
-  #   1) Gemini 对出口地区敏感，美国 socks5 会被拒或弹验证码；
-  #      意大利（EU）全境支持，桌面实测 gemini 200 正常。
-  #   2) 这批意大利节点 Google + YouTube + Gemini 三者同时通，
-  #      而 MANUAL 池里的节点对 Google 系未必都通。
+  # ===== Google / Gemini 专组（2026-12-02）=====
+  # type 从 url-test 改成 fallback：用户要求 ss-832 作首选。
+  # url-test 按延迟自动挑，无法指定顺序；fallback 严格按列表顺序
+  # 选第一个健康检查通过的节点，满足首选需求且保留容错。
+  #
+  # ss-832 @i10VPN 实测（2026-12-02 10:55）：
+  #   google 204  0.87s
+  #   gemini 302  1.14s
+  #   youtube 200 5.69s / 931KB
+  #   出口 80.174.118.42 / IT / colo=MXP（米兰）
+  # 注：ss-832 的 server 是 202.50.253.45，与 GG-2 同一台机器，
+  #     出口 IP 相同（80.174.118.42），只是池里的名字不同。
+  #
   # 探活必须用 google.com/generate_204（不能只用 gstatic ——
   # 有些节点 gstatic 能过但 google.com 全挂，健康检查会误判）。
   - name: Google
-    type: url-test
+    type: fallback
     proxies:
+      - "ss-832 @i10VPN"          # ← 首选
       - "GG-1 意大利 全通过"
       - "GG-2 意大利 Gemini快"
       - "GG-3 意大利 Google快"
       - "GG-4 意大利"
     url: "https://www.google.com/generate_204"
     interval: 300
-    tolerance: 300
-    lazy: true
+    timeout: 8000
 
   - name: X视频
     type: select
