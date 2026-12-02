@@ -243,7 +243,7 @@ rules:
   # 国行 Play 用 services.googleapis.cn（不是 .com），会被后面的
   # DOMAIN-SUFFIX,cn,DIRECT 抓住直连，导致商店服务连不上 →"一直转圈/等待中"。
   # 这条必须放在 cn 直连规则之前。
-  - DOMAIN-SUFFIX,services.googleapis.cn,节点选择
+  - DOMAIN-SUFFIX,services.googleapis.cn,Google
 
   # Play 下载走 Google 在国内的 CDN（北京 2x3 / 上海 ni5 / 广州 j5o），
   # 域名形如 rr4---sn-j5o7dn7s.xn--ngstr-lra8j.com（ångström 的 Punycode）。
@@ -255,9 +255,9 @@ rules:
   - DOMAIN,redirector.xn--ngstr-lra8j.com,DIRECT
 
   # Play 商店的图片/资源域名（图标、截图），走代理即可
-  - DOMAIN-SUFFIX,googleplay.com,节点选择
-  - DOMAIN,play-fe.googleapis.com,节点选择
-  - DOMAIN,play-lh.googleusercontent.com,节点选择
+  - DOMAIN-SUFFIX,googleplay.com,Google
+  - DOMAIN,play-fe.googleapis.com,Google
+  - DOMAIN,play-lh.googleusercontent.com,Google
 
   # 其余 ångström CDN（海外节点）走代理
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,节点选择
@@ -270,9 +270,9 @@ rules:
   - DOMAIN-SUFFIX,gvt1.com,DIRECT
   # 真正需要出国的 Play API 走单一节点（不要用 load-balance 轮询，
   # 分片分散到不同节点反而更容易卡住）
-  - DOMAIN,play.googleapis.com,节点选择
-  - DOMAIN,android.clients.google.com,节点选择
-  - DOMAIN-SUFFIX,googleusercontent.com,节点选择
+  - DOMAIN,play.googleapis.com,Google
+  - DOMAIN,android.clients.google.com,Google
+  - DOMAIN-SUFFIX,googleusercontent.com,Google
 
   # Google / Gemini / YouTube（2026-12-02 改走 Google 专组）
   # 之前全部走「节点选择」，那是个 url-test 组，节点池里对 Google 系
@@ -292,7 +292,6 @@ rules:
 
   - DOMAIN-SUFFIX,google.com,Google
   - DOMAIN-SUFFIX,googleapis.com,Google
-  - DOMAIN-SUFFIX,googleusercontent.com,Google
   - DOMAIN-SUFFIX,gstatic.com,Google
   - DOMAIN-SUFFIX,googlevideo.com,Google
   - DOMAIN-SUFFIX,ytimg.com,Google
