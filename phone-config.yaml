@@ -1,3 +1,8 @@
+# v3（2026-12-02）：新增 Google 专组
+#   新增 4 条意大利 GG 节点（GG-1..4，GTHost 米兰）；新增 proxy-group「Google」（url-test）
+#   google/youtube/gemini 等 18 条规则从「节点选择」改指 Google 组
+#   其余分组与规则一字未动
+#
 # v2（2026-12-01）：新增 Muse 专组，固化美国出口 US-02
 #   新增 4 条美国 socks5 节点；新增 proxy-group「Muse」（type: select，首选 US-02 凤凰城）
 #   muse.ai 规则指向 Muse 组；其余分组与规则一字未动
@@ -80,7 +85,42 @@ proxies:
   - { name: "US-04 美国", type: socks5, server: 184.107.141.142, port: 1080, udp: false }
   - { name: "US-05 美国", type: socks5, server: 69.55.49.177, port: 38182, udp: false }
 
+  # ===== Google / Gemini 专用节点（2026-12-02 从桌面配置同步）=====
+  # 桌面端全池 1064 条筛出的「Google + Gemini 双通」意大利节点，
+  # 4 轮严格复测（google/gemini/youtube 各 4 次）的成绩：
+  #   ss-1  2|@ripaojiedian  12/12 全过  g=0.97s gm=7.11s yt=7.9s
+  #   ss-51 IT_4|1.1MB/s      9/12         g=1.44s gm=6.54s yt=4.6s（gemini 最快）
+  #   ss-87 | ITA             9/12         g=0.84s gm=7.43s yt=6.0s（google 最快）
+  #   ss-46 | ITA #3          9/12         g=1.24s gm=7.28s yt=8.0s
+  # 都是 GTHost 意大利（202.50.253.x / 出口 80.174.118.x 米兰），
+  # 意大利不在 Gemini 限制地区，Google 全系也通。
+  - { name: "GG-1 意大利 全通过", type: ss, server: 202.50.253.27, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "GG-2 意大利 Gemini快", type: ss, server: 202.50.253.45, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "GG-3 意大利 Google快", type: ss, server: 202.50.253.18, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+  - { name: "GG-4 意大利", type: ss, server: 202.50.253.36, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true }
+
 proxy-groups:
+  # ===== Google / Gemini 专组（2026-12-02 新增）=====
+  # 用 url-test 自动挑延迟最低的意大利节点。
+  # 为什么必须单独开组：
+  #   1) Gemini 对出口地区敏感，美国 socks5 会被拒或弹验证码；
+  #      意大利（EU）全境支持，实测 gemini 200 正常。
+  #   2) 桌面端实测：这批意大利节点 Google + YouTube + Gemini 三者同时通，
+  #      而「节点选择」组里的节点对 Google 系未必都通。
+  # 注意探活地址用 google.com/generate_204（不要用 gstatic —— 有些节点
+  # gstatic 能过但 google.com 全挂，健康检查会误判为可用）。
+  - name: Google
+    type: url-test
+    proxies:
+      - "GG-1 意大利 全通过"
+      - "GG-2 意大利 Gemini快"
+      - "GG-3 意大利 Google快"
+      - "GG-4 意大利"
+    url: "https://www.google.com/generate_204"
+    interval: 300
+    tolerance: 300
+    lazy: true
+
   # ===== Muse 专组（2026-12-01 新增）=====
   # 固化到 US-02：type 用 select 而不是 fallback，
   # 出口 IP 恒为 104.221.130.90（eSited / hosting=false），
@@ -226,17 +266,32 @@ rules:
   - DOMAIN,android.clients.google.com,节点选择
   - DOMAIN-SUFFIX,googleusercontent.com,节点选择
 
-  # Google / YouTube
-  - DOMAIN-SUFFIX,google.com,节点选择
-  - DOMAIN-SUFFIX,googleapis.com,节点选择
-  - DOMAIN-SUFFIX,googleusercontent.com,节点选择
-  - DOMAIN-SUFFIX,gstatic.com,节点选择
-  - DOMAIN-SUFFIX,googlevideo.com,节点选择
-  - DOMAIN-SUFFIX,ytimg.com,节点选择
-  - DOMAIN-SUFFIX,youtube.com,节点选择
-  - DOMAIN-SUFFIX,youtu.be,节点选择
-  - DOMAIN-SUFFIX,youtube-nocookie.com,节点选择
-  - DOMAIN-SUFFIX,ggpht.com,节点选择
+  # Google / Gemini / YouTube（2026-12-02 改走 Google 专组）
+  # 之前全部走「节点选择」，那是个 url-test 组，节点池里对 Google 系
+  # 未必都通（尤其 Gemini 对出口地区敏感）。现在统一走 Google 组，
+  # 组内是实测 Google+YouTube+Gemini 三者同时通的意大利节点。
+  #
+  # Gemini 子域必须放在 google.com 之前（虽然都进同一个组，
+  # 但保留显式顺序方便以后单独调整）。
+  - DOMAIN-SUFFIX,gemini.google.com,Google
+  - DOMAIN-SUFFIX,aistudio.google.com,Google
+  - DOMAIN-SUFFIX,makersuite.google.com,Google
+  - DOMAIN-SUFFIX,deepmind.google,Google
+  - DOMAIN-SUFFIX,deepmind.com,Google
+  - DOMAIN-SUFFIX,ai.google.dev,Google
+  - DOMAIN-SUFFIX,withgoogle.com,Google
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,Google
+
+  - DOMAIN-SUFFIX,google.com,Google
+  - DOMAIN-SUFFIX,googleapis.com,Google
+  - DOMAIN-SUFFIX,googleusercontent.com,Google
+  - DOMAIN-SUFFIX,gstatic.com,Google
+  - DOMAIN-SUFFIX,googlevideo.com,Google
+  - DOMAIN-SUFFIX,ytimg.com,Google
+  - DOMAIN-SUFFIX,youtube.com,Google
+  - DOMAIN-SUFFIX,youtu.be,Google
+  - DOMAIN-SUFFIX,youtube-nocookie.com,Google
+  - DOMAIN-SUFFIX,ggpht.com,Google
   # Meta
   # muse.ai 单独走 Muse 组（2026-12-01）：固化美国出口 US-02，
   # 因为 Meta 侧风控会按 IP 的 hosting/proxy 标记判定是否正常美区。
