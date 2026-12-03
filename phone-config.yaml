@@ -85,6 +85,16 @@ proxies:
   - { name: "US-04 美国", type: socks5, server: 184.107.141.142, port: 1080, udp: false }
   - { name: "US-05 美国", type: socks5, server: 69.55.49.177, port: 38182, udp: false }
 
+  # ===== 用户指定节点（2026-12-03）：vmess 192.220.47.85:44441 =====
+  # 出口 192.220.47.85 / US / colo=LAX（cloudflare trace 实测）。
+  # 本机单节点实例实测：
+  #   google/generate_204   204  0.59~0.64s
+  #   gemini.google.com     200  可达
+  #   muse.ai               200  可达
+  #   youtube.com           200  但 15s 只收到 594KB 且不结束，googlevideo 重定向超时
+  # → 只进 Google / Muse 组；YouTube 单独分组绕开本节点（用户明确要求）。
+  - { name: "vmess-370 | USA", type: vmess, server: 192.220.47.85, port: 44441, uuid: de4e0335-2a3b-4006-d746-c939fa85fdc3, alterId: 0, cipher: auto, tls: false, network: http, http-opts: { method: GET, path: [ "/" ] }, skip-cert-verify: true }
+
   # ===== Google / Gemini 专用节点（2026-12-02 从桌面配置同步）=====
   # 桌面端全池 1064 条筛出的「Google + Gemini 双通」意大利节点，
   # 4 轮严格复测（google/gemini/youtube 各 4 次）的成绩：
@@ -120,12 +130,28 @@ proxy-groups:
   - name: Google
     type: fallback
     proxies:
-      - "ss-832 @i10VPN"          # ← 首选
+      - "vmess-370 | USA"         # ← 首选（用户 2026-12-03 指定）
+      - "ss-832 @i10VPN"
       - "GG-1 意大利 全通过"
       - "GG-2 意大利 Gemini快"
       - "GG-3 意大利 Google快"
       - "GG-4 意大利"
     url: "https://www.google.com/generate_204"
+    interval: 300
+    timeout: 8000
+
+  # ===== YouTube 专组（2026-12-03）=====
+  # 用户要求 YouTube 不走 vmess-370（该节点视频流实测卡死在 594KB 不结束）。
+  # 保持 12-02 那批意大利节点，与 Gemini 的出口解耦。
+  - name: YouTube
+    type: fallback
+    proxies:
+      - "ss-832 @i10VPN"          # ← 首选
+      - "GG-1 意大利 全通过"
+      - "GG-2 意大利 Gemini快"
+      - "GG-3 意大利 Google快"
+      - "GG-4 意大利"
+    url: "https://www.youtube.com/"
     interval: 300
     timeout: 8000
 
@@ -137,6 +163,7 @@ proxy-groups:
   - name: Muse
     type: select
     proxies:
+      - "vmess-370 | USA"         # ← 首选（用户 2026-12-03 指定）
       - "US-02 凤凰城"
       - "US-01 迈阿密"
       - "US-04 美国"
@@ -293,11 +320,13 @@ rules:
   - DOMAIN-SUFFIX,google.com,Google
   - DOMAIN-SUFFIX,googleapis.com,Google
   - DOMAIN-SUFFIX,gstatic.com,Google
-  - DOMAIN-SUFFIX,googlevideo.com,Google
-  - DOMAIN-SUFFIX,ytimg.com,Google
-  - DOMAIN-SUFFIX,youtube.com,Google
-  - DOMAIN-SUFFIX,youtu.be,Google
-  - DOMAIN-SUFFIX,youtube-nocookie.com,Google
+  # YouTube 系走独立 YouTube 组（2026-12-03）：用户要求不走 vmess-370。
+  # 必须放在 DOMAIN-SUFFIX,google.com 之后、且自己独立成组，语义更清楚。
+  - DOMAIN-SUFFIX,googlevideo.com,YouTube
+  - DOMAIN-SUFFIX,ytimg.com,YouTube
+  - DOMAIN-SUFFIX,youtube.com,YouTube
+  - DOMAIN-SUFFIX,youtu.be,YouTube
+  - DOMAIN-SUFFIX,youtube-nocookie.com,YouTube
   - DOMAIN-SUFFIX,ggpht.com,Google
   # Meta
   # muse.ai 单独走 Muse 组（2026-12-01）：固化美国出口 US-02，
